@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hospital Garments Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Hospital Garments</h1>
+      <nav aria-label="Main navigation">
+        <button id="tab-shop" class="tab active">Shop</button>
+        <button id="tab-seller" class="tab">Seller Dashboard</button>
+      </nav>
+      <button id="cart-btn" class="cart-btn" aria-label="View cart">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="shop-section" class="panel" aria-labelledby="shop-heading">
+      <h2 id="shop-heading">Product Catalog</h2>
+
+      <form id="search-form" class="search-form" role="search" aria-label="Search products">
+        <label for="search-input" class="visually-hidden">Search garments</label>
+        <input id="search-input" type="search" placeholder="Search by name or type...">
+
+        <label for="filter-type" class="visually-hidden">Filter by type</label>
+        <select id="filter-type">
+          <option value="">All types</option>
+        </select>
+      </form>
+
+      <div id="products" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="seller-section" class="panel" aria-labelledby="seller-heading">
+  <h2 id="seller-heading" class="dashboard-title">Seller Dashboard</h2>
+
+  <div class="seller-grid">
+    <!-- Add/Edit Product Form -->
+    <div class="card form-card">
+      <h3>Add / Edit Product</h3>
+      <form id="product-form" class="product-form">
+        <label>Garment Name
+          <input id="p-name" required placeholder="Enter garment name">
+        </label>
+        <label>Type
+          <input id="p-type" required placeholder="Gown, Scrub, etc.">
+        </label>
+        <label>Price (USD)
+          <input id="p-price" type="number" min="0" step="0.01" required placeholder="0.00">
+        </label>
+        <label>Stock
+          <input id="p-stock" type="number" min="0" step="1" required placeholder="0">
+        </label>
+        <label>Description
+          <textarea id="p-desc" placeholder="Add a short description"></textarea>
+        </label>
+        <label>Image URL
+          <input id="p-img" type="url" placeholder="https://... (optional)">
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="p-submit" class="primary">Save Product</button>
+          <button type="button" id="p-cancel" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Products & Orders -->
+    <div class="product-orders">
+      <div class="card list-card">
+        <h3>Your Products</h3>
+        <div id="seller-products" class="list"></div>
+      </div>
+
+      <div class="card list-card">
+        <h3>Orders</h3>
+        <div id="orders-list" class="list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cart-heading">
+    <div class="modal-content">
+      <h2 id="cart-heading">Your Cart</h2>
+      <div id="cart-items" class="list"></div>
+      <div class="cart-footer">
+        <div>Total: $<span id="cart-total">0.00</span></div>
+        <div class="form-actions">
+          <button id="checkout-btn">Place Order</button>
+          <button id="close-cart" class="secondary">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Hospital Garments — Women Entrepreneur Marketplace</div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
