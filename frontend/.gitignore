@@ -22,3 +22,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+node_modules/
+.env
+dist/
+build/
+# frontend
+frontend/node_modules/
+
+# backend
+backend/node_modules/
+
+# common
+node_modules/
+.env
+dist/
+build/
